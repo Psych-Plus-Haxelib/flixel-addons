@@ -176,13 +176,13 @@ class FlxTiledSprite extends FlxStrip
 		
 		final drawPath = path != null && !path.ignoreDrawDebug;
 		
-		for (camera in getCamerasLegacy())
+		for (camera in cameras)
 		{
 			drawDebugOnCamera(camera);
 			
 			if (drawPath)
 			{
-				path.drawDebugOnCamera(camera);
+				path.drawDebug(camera);
 			}
 		}
 	}

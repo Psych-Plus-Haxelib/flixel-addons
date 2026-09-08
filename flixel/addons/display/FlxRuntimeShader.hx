@@ -293,6 +293,11 @@ class FlxRuntimeShader extends FlxGraphicsShader
 		shaderInput.input = value;
 	}
 
+	public inline function setBitmapData(name:String, value:BitmapData):Void
+	{
+		setSampler2D(name, value);
+	}
+
 	/**
 	 * Retrieve a bitmap data input of the shader.
 	 *
