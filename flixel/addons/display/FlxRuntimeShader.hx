@@ -327,11 +327,11 @@ class FlxRuntimeShader extends FlxGraphicsShader
 
 		if (storageType == "uniform")
 		{
-			regex = ~/uniform ([A-Za-z0-9]+) ([A-Za-z0-9_]+)/;
+			regex = ~/uniform\s+(?:(?:lowp|mediump|highp)\s+)?([A-Za-z0-9]+)\s+([A-Za-z0-9_]+)/;
 		}
 		else
 		{
-			regex = ~/attribute ([A-Za-z0-9]+) ([A-Za-z0-9_]+)/;
+			regex = ~/attribute\s+(?:(?:lowp|mediump|highp)\s+)?([A-Za-z0-9]+)\s+([A-Za-z0-9_]+)/;
 		}
 
 		@:privateAccess
@@ -358,6 +358,9 @@ class FlxRuntimeShader extends FlxGraphicsShader
 						__texture = input;
 					case "bitmap":
 						__bitmap = input;
+					case "sampler0":
+						if (__bitmap == null)
+							__bitmap = input;
 					default:
 				}
 
