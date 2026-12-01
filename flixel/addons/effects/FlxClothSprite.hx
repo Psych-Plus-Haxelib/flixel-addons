@@ -173,7 +173,7 @@ class FlxClothSprite extends FlxSprite
 		if (isPixelPerfectRender(camera))
 			_point.floor();
 
-		_point.addPoint(_drawOffset).copyToFlash(_flashPoint);
+		_point.add(_drawOffset).copyTo(_flashPoint);
 		camera.copyPixels(_frame, meshPixels, meshPixels.rect, _flashPoint, colorTransform, blend, antialiasing);
 	}
 
@@ -194,14 +194,14 @@ class FlxClothSprite extends FlxSprite
 				_matrix.rotateWithTrig(_cosAngle, _sinAngle);
 		}
 
-		getScreenPosition(_point, camera).subtractPoint(offset);
+		getScreenPosition(_point, camera).subtract(offset);
 		if (isPixelPerfectRender(camera))
 			_point.floor();
 
 		if (_frameGraphic == null)
 			_frameGraphic = FlxGraphic.fromBitmapData(framePixels, false, null, false);
 
-		camera.drawTriangles(_frameGraphic, _vertices, _indices, _uvtData, colors, _point.addPoint(_drawOffset), blend, false, antialiasing);
+		camera.drawTriangles(_frameGraphic, _vertices, _indices, _uvtData, colors, _point.add(_drawOffset), blend, false, antialiasing);
 	}
 
 	#if FLX_DEBUG
